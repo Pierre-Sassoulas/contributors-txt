@@ -36,11 +36,11 @@ repos:
         require_serial: true
         additional_dependencies: ["pytest-remaster"]
   - repo: https://github.com/rbubley/mirrors-prettier
-    rev: v3.10.1
+    rev: v3.10.2
     hooks:
       - id: prettier
         args: [--prose-wrap=always, --print-width=88]
   - repo: https://github.com/tox-dev/pyproject-fmt
-    rev: "v2.31.3"
+    rev: "v2.31.4"
     hooks:
       - id: pyproject-fmt
