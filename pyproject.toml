@@ -1,7 +1,7 @@
 [build-system]
 build-backend = "setuptools.build_meta"
 requires = [
-  "setuptools>=61.2",
+  "setuptools>=77",
   "setuptools-scm>=8",
 ]
 
@@ -10,13 +10,14 @@ name = "contributors-txt"
 description = "Generate a list of contributors automatically from git data"
 readme.content-type = "text/markdown"
 readme.file = "README.md"
+license = "MIT"
+license-files = [ "LICENSE" ]
 authors = [
   { name = "Pierre Sassoulas", email = "pierre.sassoulas@gmail.com" },
 ]
 requires-python = ">=3.11"
 classifiers = [
   "Intended Audience :: Developers",
-  "License :: OSI Approved :: MIT License",
   "Operating System :: OS Independent",
   "Programming Language :: Python :: 3 :: Only",
   "Programming Language :: Python :: 3.11",
