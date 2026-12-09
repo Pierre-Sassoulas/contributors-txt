@@ -197,18 +197,20 @@ def _warn_about_entries_without_email(document: Document) -> None:
 
 
 def _reorder_entries_by_commits(section: Section, members: list[Person]) -> None:
-    """Reorder the entries matching team members by commit count, in place."""
-    commits_by_mail = {m.mail: m.number_of_commits for m in members if m.mail}
+    """Reorder the entries matching team members like create_content, in place."""
+    person_by_mail = {m.mail: m for m in members if m.mail}
     slots = [
         index
         for index, item in enumerate(section.items)
-        if isinstance(item, Entry) and item.mail in commits_by_mail
+        if isinstance(item, Entry) and item.mail in person_by_mail
     ]
     if len(slots) < 2:
         return
+    # Same order as create_content: by commits, ties broken by name
     ordered = sorted(
         (section.items[index] for index in slots),
-        key=lambda entry: -commits_by_mail[entry.mail],  # type: ignore[union-attr,index]
+        key=lambda entry: person_by_mail[entry.mail],  # type: ignore[union-attr,index]
+        reverse=True,
     )
     for slot, entry in zip(slots, ordered):
         section.items[slot] = entry
