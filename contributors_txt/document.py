@@ -29,7 +29,8 @@ class Entry:
         prefix = f"- {name}"
         if not self.lines[0].startswith(prefix):
             return False
-        rest = self.lines[0][len(prefix) :]
+        # 'John' must not match 'John Leach', but matches 'John: comment'
+        rest = self.lines[0][len(prefix) :].lstrip()
         return not rest or not rest[0].isalnum()
 
     def add_mail_after_name(self, name: str, mail: str) -> None:

@@ -1,0 +1,4 @@
+{
+  "configuration_file": "script/.contributors_aliases.json",
+  "expect_warning": "is already listed with another email"
+}
