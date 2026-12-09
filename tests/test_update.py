@@ -19,6 +19,7 @@ def test_update_content(
     golden_master: GoldenMaster,
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
 ) -> None:
     flags_path = case.input / "flags.json"
     flags = json.loads(flags_path.read_text()) if flags_path.exists() else {}
@@ -46,6 +47,8 @@ def test_update_content(
         golden_master.check(str(exc_info.value), case.input / "expected.txt")
         return
     result = update_content(**kwargs)
+    if "expect_warning" in flags:
+        _assert_warned(caplog, flags["expect_warning"])
     golden_master.check(
         _annotate_with_commit_counts(result, shortlog), case.input / "expected.txt"
     )
@@ -64,6 +67,11 @@ def test_update_content(
 def test_parse_render_round_trip(case: CaseData) -> None:
     text = (case.input / "contributors.txt").read_text(encoding="utf8")
     assert parse(text).render() == text
+
+
+def _assert_warned(caplog: pytest.LogCaptureFixture, expected: str) -> None:
+    messages = [record.getMessage() for record in caplog.records]
+    assert any(expected in message for message in messages), messages
 
 
 def _annotate_with_commit_counts(result: str, shortlog: str) -> str:
