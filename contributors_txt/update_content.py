@@ -124,7 +124,14 @@ def _update_member(
 ) -> None:
     if member.mail and any(e.mail == member.mail for e in section.entries):
         return
-    named = next((e for e in section.entries if e.matches_name(member.name)), None)
+    named = next(
+        (
+            e
+            for e in section.entries
+            if e.mail is None and e.matches_name(member.name)
+        ),
+        None,
+    )
     if named is not None:
         if member.mail:
             LOGGER.debug("For %s in %s: Adding email", member, section.title)
@@ -139,6 +146,14 @@ def _update_member(
                 f"or fix the alias in '{configuration_file}'."
             )
             raise RuntimeError(msg)
+        if any(e.matches_name(member.name) for e in section.entries):
+            LOGGER.warning(
+                "'%s' is added, but '%s' is already listed with another email; "
+                "if this is a single person, add an alias in '%s'.",
+                member,
+                member.name,
+                configuration_file,
+            )
         _insert_entry_by_commits(section, member, members)
         return
     LOGGER.warning("'%s' was not treated as there's no email.", member)
