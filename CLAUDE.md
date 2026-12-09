@@ -78,7 +78,7 @@ are listed in `.prettierignore` so prettier won't reformat them.
 
 ## Style
 
-- Python 3.9+ (uses `from __future__ import annotations`)
+- Python 3.11+ (uses `from __future__ import annotations`)
 - Ruff for formatting/linting, mypy strict mode, pylint
 - No docstrings required (pylint `missing-docstring` disabled)
 - Line length: 88

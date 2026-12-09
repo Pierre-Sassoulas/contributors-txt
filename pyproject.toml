@@ -13,14 +13,12 @@ readme.file = "README.md"
 authors = [
   { name = "Pierre Sassoulas", email = "pierre.sassoulas@gmail.com" },
 ]
-requires-python = ">=3.9.0"
+requires-python = ">=3.11"
 classifiers = [
   "Intended Audience :: Developers",
   "License :: OSI Approved :: MIT License",
   "Operating System :: OS Independent",
   "Programming Language :: Python :: 3 :: Only",
-  "Programming Language :: Python :: 3.9",
-  "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
@@ -56,7 +54,7 @@ include-package-data = false
 [tool.setuptools_scm]
 
 [tool.ruff]
-target-version = "py39"
+target-version = "py311"
 line-length = 88
 src = [
   "src",
@@ -109,8 +107,10 @@ lint.ignore = [
 
 [tool.pylint]
 main.disable = [ "missing-docstring", "too-few-public-methods", "wrong-import-order" ]
+main.py-version = "3.11"
 
 [tool.mypy]
+python_version = "3.11"
 warn_redundant_casts = true
 strict = true
 scripts_are_modules = true
