@@ -46,7 +46,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           . venv/bin/activate
-          coverage run -m pytest . --cov=centralized_pre_commit_conf --cov-report html
+          pytest . --cov=contributors_txt
           coveralls debug --service=github
 
   linux-tests:
