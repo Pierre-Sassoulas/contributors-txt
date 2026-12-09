@@ -212,5 +212,5 @@ def _reorder_entries_by_commits(section: Section, members: list[Person]) -> None
         key=lambda entry: person_by_mail[entry.mail],  # type: ignore[union-attr,index]
         reverse=True,
     )
-    for slot, entry in zip(slots, ordered):
+    for slot, entry in zip(slots, ordered, strict=True):
         section.items[slot] = entry
