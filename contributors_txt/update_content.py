@@ -57,13 +57,13 @@ def update_teams(
         return current_result
     document = parse(current_result)
     _drop_duplicate_entries(document, persons)
-    for team_name, members in teams.items():
-        _update_section(document, team_name, members, configuration_file)
+    sections = [
+        (_update_section(document, team_name, members, configuration_file), members)
+        for team_name, members in teams.items()
+    ]
     _warn_about_entries_without_email(document)
-    for team_name, members in teams.items():
-        section = document.section(team_name)
-        if section is not None:
-            _reorder_entries_by_commits(section, members)
+    for section, members in sections:
+        _reorder_entries_by_commits(section, members)
     result = document.render()
     if not result.endswith("\n"):
         result += "\n"
@@ -102,7 +102,7 @@ def _update_section(
     team_name: str,
     members: list[Person],
     configuration_file: str,
-) -> None:
+) -> Section:
     section = document.section(team_name)
     if section is None:
         LOGGER.warning(
@@ -113,6 +113,7 @@ def _update_section(
     for member in members:
         if person_should_be_shown(member):
             _update_member(document, section, member, members, configuration_file)
+    return section
 
 
 def _update_member(

@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 from contributors_txt.aliases import get_aliases
 from contributors_txt.document import parse
-from contributors_txt.update_content import update_content
+from contributors_txt.update_content import update_content, update_teams
 from pytest_remaster import CaseData, GoldenMaster, discover_test_cases
 
 CASES_DIR = Path(__file__).parent / "update_cases"
@@ -72,6 +72,12 @@ def test_parse_render_round_trip(case: CaseData) -> None:
 def _assert_warned(caplog: pytest.LogCaptureFixture, expected: str) -> None:
     messages = [record.getMessage() for record in caplog.records]
     assert any(expected in message for message in messages), messages
+
+
+def test_update_teams_without_persons() -> None:
+    assert update_teams("Contributors\n------------\n", {}) == (
+        "Contributors\n------------\n"
+    )
 
 
 def _annotate_with_commit_counts(result: str, shortlog: str) -> str:

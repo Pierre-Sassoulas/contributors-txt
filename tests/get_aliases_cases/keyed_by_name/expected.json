@@ -1,0 +1,11 @@
+[
+  {
+    "mails": [
+      "apple@example.com"
+    ],
+    "authoritative_mail": "apple@example.com",
+    "name": "Apple",
+    "team": "Contributors",
+    "comment": null
+  }
+]

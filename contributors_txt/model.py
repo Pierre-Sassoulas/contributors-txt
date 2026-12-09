@@ -18,12 +18,7 @@ class Person(NamedTuple):
     team: str
     comment: str | None
 
-    def __gt__(self, other: Person) -> bool:  # type: ignore[override]
-        """Permit sorting contributors by number of commits."""
-        return self.number_of_commits.__gt__(other.number_of_commits)
-
     def __repr__(self) -> str:
-        # return f"{self.name=} {self.mail=} {self.number_of_commits=} {self.team=}"
         return (
             f"name={self.name} mail={self.mail} "
             f"number_of_commits={self.number_of_commits} team={self.team}"

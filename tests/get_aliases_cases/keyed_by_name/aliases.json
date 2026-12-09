@@ -1,0 +1,6 @@
+{
+  "Apple": {
+    "mails": ["apple@example.com"],
+    "authoritative_mail": "apple@example.com"
+  }
+}

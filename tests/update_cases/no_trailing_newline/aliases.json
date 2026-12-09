@@ -1,0 +1,7 @@
+{
+  "apple@example.com": {
+    "mails": ["apple@example.com"],
+    "name": "Apple",
+    "team": "Maintainers"
+  }
+}

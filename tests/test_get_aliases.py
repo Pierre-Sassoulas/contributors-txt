@@ -10,6 +10,10 @@ from pytest_remaster import CaseData, GoldenMaster, discover_test_cases
 CASES_DIR = Path(__file__).parent / "get_aliases_cases"
 
 
+def test_get_aliases_without_file() -> None:
+    assert not get_aliases(None)
+
+
 def test_get_aliases_malformed_entry_raises(tmp_path: Path) -> None:
     aliases_path = tmp_path / "aliases.json"
     aliases_path.write_text(

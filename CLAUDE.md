@@ -48,7 +48,8 @@ with one directory per case:
 
 ```
 tests/
-  create_content_cases/<case>/    shortlog, optional flags.json, expected.txt
+  create_content_cases/<case>/    shortlog, optional aliases.json, optional
+                                  flags.json, expected.txt
   extract_cases/<case>/           contributors.txt, aliases.json, expected.json
   get_aliases_cases/<case>/       aliases.json, optional flags.json, expected.json
   normalize_cases/<case>/         input.json, expected.json
@@ -64,7 +65,8 @@ Add a new case by creating a subdirectory with the input files, then run
 `flags.json` carries case-specific options:
 
 - `{"no_bots": true}` — pass `no_bots=True` to `create_content`
-- `{"expect_warning": "<substring>"}` — assert a warning matching the substring
+- `{"expect_warning": "<substring>"}` — assert a warning (or, for get_aliases cases, a
+  Python warning) matching the substring
 - `{"expect_no_warning": true}` — (create cases) assert no warning is logged
 - `{"expect_error": true}` — (update cases) assert `update_content` raises
   `RuntimeError` and golden-master the error message as `expected.txt`
