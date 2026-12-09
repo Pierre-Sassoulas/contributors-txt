@@ -1,0 +1,13 @@
+{
+  "apple@example.com": {
+    "mails": ["apple@example.com"],
+    "name": "Apple",
+    "team": "Maintainers",
+    "comment": ": loves cats"
+  },
+  "Banana": {
+    "mails": ["banana@example.com"],
+    "authoritative_mail": null,
+    "team": "Maintainers"
+  }
+}

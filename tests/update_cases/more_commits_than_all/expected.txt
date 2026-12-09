@@ -1,0 +1,10 @@
+# This file is autocompleted by 'contributors-txt',
+# using the configuration in 'aliases.json'.
+# Do not add new persons manually and only add information without
+# using '-' as the line first character.
+# Please verify that your change are stable if you modify manually.
+
+Contributors
+------------
+- Banana <banana@example.com>  # 10 commits
+- Apple <apple@example.com>  # 5 commits

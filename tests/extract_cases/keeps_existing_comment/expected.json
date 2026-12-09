@@ -1,0 +1,16 @@
+{
+    "apple@example.com": {
+        "comment": ": loves cats",
+        "mails": [
+            "apple@example.com"
+        ],
+        "name": "Apple"
+    },
+    "banana@example.com": {
+        "comment": ": likes dogs\n",
+        "mails": [
+            "banana@example.com"
+        ],
+        "name": "Banana"
+    }
+}

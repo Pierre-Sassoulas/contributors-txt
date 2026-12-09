@@ -108,7 +108,8 @@ def _get_aliases(aliases_path: Path) -> dict[str, Alias]:
         mails: list[str] = info.get("mails")
         name: str = info.get("name")
         team: str = info.get("team", DEFAULT_TEAM_ROLE)
+        comment: str | None = info.get("comment")
         aliases[mail] = Alias(
-            authoritative_mail=mail, mails=mails, name=name, team=team
+            authoritative_mail=mail, mails=mails, name=name, team=team, comment=comment
         )
     return aliases

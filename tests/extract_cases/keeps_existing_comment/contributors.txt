@@ -1,0 +1,6 @@
+# Contributors
+
+Contributors
+------------
+- Apple <apple@example.com>
+- Banana <banana@example.com>: likes dogs
