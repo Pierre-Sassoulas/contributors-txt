@@ -1,8 +1,9 @@
 # contributors-txt
 
 [![PyPI version](https://badge.fury.io/py/contributors-txt.svg)](https://badge.fury.io/py/contributors-txt)
-[![PyPI - Python Version](https://img.shields.io/pypi/pyversions/contributors-txt)](https://pypi.org/project/contributors-txt/)
-[![PyPI - License](https://img.shields.io/pypi/l/contributors-txt)](https://pypi.org/project/contributors-txt/)
+[![Python Version](https://img.shields.io/python/required-version-toml?tomlFilePath=https%3A%2F%2Fraw.githubusercontent.com%2FPierre-Sassoulas%2Fcontributors-txt%2Fmain%2Fpyproject.toml)](https://github.com/Pierre-Sassoulas/contributors-txt/blob/main/pyproject.toml)
+[![License](https://img.shields.io/github/license/Pierre-Sassoulas/contributors-txt)](https://github.com/Pierre-Sassoulas/contributors-txt/blob/main/LICENSE)
+[![Coverage Status](https://coveralls.io/repos/github/Pierre-Sassoulas/contributors-txt/badge.svg?branch=main)](https://coveralls.io/github/Pierre-Sassoulas/contributors-txt?branch=main)
 
 Generate a list of contributors automatically from git data.
 
