@@ -10,7 +10,7 @@ repos:
         # This case checks a CONTRIBUTORS file without a final newline
         exclude: ^tests/update_cases/no_trailing_newline/contributors\.txt$
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: "v0.17.6"
+    rev: "v0.17.8"
     hooks:
       - id: ruff
         args: ["--fix", "--unsafe-fixes"]
@@ -27,7 +27,7 @@ repos:
         types: [python]
         args: ["-rn", "-sn"]
   - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v2.4.1
+    rev: v2.5.0
     hooks:
       - id: mypy
         name: mypy
@@ -38,11 +38,11 @@ repos:
         require_serial: true
         additional_dependencies: ["pytest-remaster"]
   - repo: https://github.com/rbubley/mirrors-prettier
-    rev: v3.10.2
+    rev: v3.10.3
     hooks:
       - id: prettier
         args: [--prose-wrap=always, --print-width=88]
   - repo: https://github.com/tox-dev/pyproject-fmt
-    rev: "v2.31.4"
+    rev: "v2.31.6"
     hooks:
       - id: pyproject-fmt
